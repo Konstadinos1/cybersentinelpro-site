@@ -6,6 +6,9 @@ export const en: Dictionary = {
     title: "CyberSentinelPro | Law 25 and AI security audits, Laval",
     description:
       "Law 25 compliance and AI security: a fixed-price hybrid audit with adversarial testing of your AI systems, for Quebec companies with 25 to 250 employees.",
+    labTitle: "AI Workflows and Agents Lab | CyberSentinelPro",
+    labDescription:
+      "We design, build and adversarially test AI workflows and agents for Quebec companies: one process at a time, on your tools, with guardrails and evidence.",
     privacyTitle: "Privacy policy | CyberSentinelPro",
     privacyDescription:
       "What personal information CyberSentinelPro collects, why, where it is hosted and how to exercise your rights.",
@@ -16,6 +19,7 @@ export const en: Dictionary = {
       sandbox: "Threat Sandbox",
       diagnostic: "Law 25 Diagnostic",
       partners: "Partners",
+      lab: "Lab",
     },
     cta: "Free Risk Score",
     telemetry: "SYS.STATUS // LAW25.READY // LAVAL.QC",
@@ -408,6 +412,161 @@ export const en: Dictionary = {
     address: "Laval, Quebec, Canada",
     consentSettings: "Cookie settings",
     rights: "© 2026 CyberSentinelPro",
+  },
+  lab: {
+    name: "AI Workflows and Agents Lab",
+    eyebrow: "Lab // AI workflows and agentic systems",
+    title: "One process at a time. Without losing control.",
+    intro:
+      "The lab is where we build and put AI workflows and agents to the test. Every project starts small, runs on your tools and ends with evidence: it works, and it does nothing unexpected.",
+    primaryCta: "Start with the free diagnostic",
+    secondaryCta: "Read the lab notebook",
+    pillars: {
+      eyebrow: "01 // What we build",
+      title: "Workflows, agents and evidence",
+      intro:
+        "A workflow follows rules. An agent decides its next step. We build both, with the guardrails that go with them.",
+      items: [
+        {
+          name: "AI workflows",
+          body:
+            "Your repetitive tasks, chained together: an email arrives, an assistant reads and sorts it, the right system is updated, the right person is notified.",
+          listLabel: "Examples",
+          list: [
+            "Tracking customer requests",
+            "Updating your CRM from incoming email",
+            "Daily summaries delivered to your team chat",
+          ],
+        },
+        {
+          name: "Agents with guardrails",
+          body:
+            "An agent that reads, proposes and acts, with every action passing through a controller: permissions, limits and a log of everything it does.",
+          listLabel: "Examples",
+          list: [
+            "Assisted first-line support replies",
+            "Preparing files and quotes",
+            "Search across your internal documents",
+          ],
+        },
+        {
+          name: "Evidence and compliance",
+          body:
+            "An AI system without evidence is a risk. We test every agent against known attacks and document what it can do, for you and for your privacy officer.",
+          listLabel: "Deliverables",
+          list: [
+            "Adversarial tests mapped to the OWASP LLM Top 10",
+            "An audit log a human can read",
+            "A file ready for your privacy impact assessment",
+          ],
+        },
+      ],
+    },
+    process: {
+      eyebrow: "02 // How a project runs",
+      title: "How a project unfolds",
+      intro:
+        "Four steps. The prototype and its testing fall under the T2 engagement (secure AI agent deployment, 3 to 6 weeks).",
+      steps: [
+        {
+          name: "Frame",
+          body: "A workshop to pick one process: what goes in, what must come out, and what \"done\" means.",
+        },
+        {
+          name: "Prototype",
+          body: "A first workflow or agent running on your tools, on real cases, with your rules.",
+        },
+        {
+          name: "Stress-test",
+          body: "Adversarial tests: prompt injection, data leaks, tool hijacking. Every defect is fixed, then tested again.",
+        },
+        {
+          name: "Hand over",
+          body: "Documentation and training, in English or French, and a log of who did what, and when.",
+        },
+      ],
+    },
+    notebook: {
+      eyebrow: "03 // Lab notebook",
+      title: "What we built, and what we learned",
+      intro: "Systems we built for ourselves. The examples are real; the data is ours.",
+      whatLabel: "What it does",
+      learnedLabel: "What we learned",
+      entries: [
+        {
+          tag: "Workflow",
+          title: "The morning briefing, on its own",
+          what:
+            "Every morning a workflow reads the news sources, an AI assistant summarises what matters and the result lands in Telegram.",
+          learned:
+            "Without precise instructions the assistant keeps the ads and repeats stories already covered. Quality comes from the rules, not the model.",
+        },
+        {
+          tag: "Agent and security",
+          title: "A test agent under control",
+          what:
+            "An AI agent tests a target application inside an isolated sandbox. Each of its actions passes through a controller that allows or refuses it.",
+          learned:
+            "The model proposes, the controller disposes. Security never depends on the model's goodwill.",
+        },
+        {
+          tag: "Workflow",
+          title: "Publishing a video, nothing forgotten",
+          what:
+            "From a video's subtitles, an assistant writes the title, description and timestamped chapters, publishes, then checks that the video is visible to a signed-out visitor.",
+          learned:
+            "The mechanics automate well. The wording is still approved by a person before it goes public.",
+        },
+      ],
+    },
+    audience: {
+      eyebrow: "04 // Who it is for",
+      title: "For companies still doing it by hand",
+      who: "You lose hours every week to repetitive tasks. You want to use AI, but not at the cost of personal information. You would rather see one concrete result than a grand theory.",
+      notTitle: "What the lab is not",
+      not: [
+        "A managed service or a help desk",
+        "Legal advice on Law 25",
+        "An open-ended project: every step has a deliverable and a date",
+      ],
+    },
+    faq: {
+      eyebrow: "05 // Questions",
+      title: "Frequently asked questions",
+      items: [
+        {
+          question: "Where does our data go?",
+          answer:
+            "That is decided at framing, process by process. A model installed on your premises or hosted in Canada is possible when the task allows it; otherwise every provider involved is listed and assessed before the project starts.",
+        },
+        {
+          question: "Can an agent do damage?",
+          answer:
+            "Yes, without guardrails. A poisoned document can make it call a tool or leak data. That is why every action passes through a controller and leaves a trace: the threat sandbox on the home page shows the mechanism.",
+        },
+        {
+          question: "How long does it take?",
+          answer:
+            "A framing workshop, then the prototype and its testing fall under the T2 engagement, 3 to 6 weeks. You always know what is delivered, and when.",
+        },
+        {
+          question: "Do we have to automate everything?",
+          answer:
+            "No. One well-chosen process pays more than ten half-finished automations. We start with the one that costs you the most time.",
+        },
+        {
+          question: "Is this legal advice?",
+          answer:
+            "No. CyberSentinelPro delivers technical cybersecurity and operational compliance engineering, not legal advice.",
+        },
+      ],
+    },
+    closing: {
+      title: "Where to start?",
+      body: "The free diagnostic takes two minutes and shows your starting point. We then talk it through, without the jargon.",
+      primaryCta: "Get my risk score",
+      secondaryCta: "See a guardrail in action",
+    },
   },
   privacy: {
     title: "Privacy policy",

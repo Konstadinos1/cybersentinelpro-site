@@ -20,6 +20,7 @@ All prices live in `src/i18n/dictionaries/{fr,en}.ts` (`offers.tiers`) and `src/
 | Offers | T1 audit, T2 deployment, T3 retainer, with the camera scrubbing 3 monoliths |
 | Comparison | Category comparison, no competitor named |
 | Partners | 4 partner types and a slide-over form |
+| Lab page | `/fr/laboratoire` and `/en/lab`: the AI workflows and agents lab (offer, process, notebook, FAQ) |
 
 ## Run it (WSL2 / Ubuntu)
 

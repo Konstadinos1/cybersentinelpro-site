@@ -28,9 +28,10 @@ app/
   [locale]/layout.tsx            sets <html lang>, header, footer, consent banner, JSON-LD
   [locale]/page.tsx              home: hero, calculator, sandbox, offers, moat, partners
   [locale]/privacy/page.tsx      served as /en/privacy and /fr/confidentialite (rewrite)
+  [locale]/lab/page.tsx          served as /en/lab and /fr/laboratoire (rewrite)
   api/leads/route.ts             POST only, Zod, Supabase insert, webhook dispatch
   sitemap.ts  robots.ts  not-found.tsx
-middleware.ts                    / -> /fr or /en from Accept-Language + cookie; /fr/confidentialite rewrite
+middleware.ts                    / -> /fr or /en from Accept-Language + cookie; /fr/confidentialite and /fr/laboratoire rewrites
 src/
   i18n/{config.ts, dictionaries/fr.ts, dictionaries/en.ts, get-dictionary.ts}
   components/hud/                Header, LocaleSwitch, AudioToggle, CipherText, TrustBar, Footer
@@ -49,7 +50,7 @@ qa-screenshots/                  output, git-ignored except README
 
 - Locales `fr` (default) and `en`. Dictionaries are typed TS objects; `en.ts` must satisfy `typeof fr` so a missing key fails `tsc`.
 - `/` redirects (307) by cookie `csp_locale`, then `Accept-Language`, then `fr`.
-- Localised slugs: `/fr/confidentialite` and `/en/privacy`. Section anchors are the same in both languages (`#diagnostic`, `#sandbox`, `#solutions`, `#partners`).
+- Localised slugs: `/fr/confidentialite` and `/en/privacy`; `/fr/laboratoire` and `/en/lab`. Section anchors are the same in both languages (`#diagnostic`, `#sandbox`, `#solutions`, `#partners`).
 - The `FR | EN` switch maps the current path to its twin (privacy slug included), keeps the hash, sets the cookie, and swaps without a full reload.
 - Each page emits `hreflang` alternates (`fr-CA`, `en-CA`, `x-default` -> `/fr`).
 - French copy is written as Quebec business French, not translated afterwards (courriel, témoin, rendez-vous, ÉFVP). Bill 96: French is never less prominent than English.
@@ -183,7 +184,7 @@ Receivers reject timestamps older than 5 minutes. Resend is a stub (`lib/email.t
 
 ## 13. SEO
 
-`metadata` per locale, `sitemap.ts` (4 URLs + alternates), `robots.ts`, JSON-LD `ProfessionalService` (name, url, areaServed Laval / Greater Montreal, address locality Laval QC, `knowsLanguage` fr/en, `makesOffer` for the 3 tiers in CAD). No credential fields.
+`metadata` per locale, `sitemap.ts` (6 URLs + alternates: home, lab and privacy in FR and EN), `robots.ts`, JSON-LD `ProfessionalService` (name, url, areaServed Laval / Greater Montreal, address locality Laval QC, `knowsLanguage` fr/en, `makesOffer` for the 3 tiers in CAD). No credential fields.
 
 ## 14. Environment variables (`.env.example`)
 

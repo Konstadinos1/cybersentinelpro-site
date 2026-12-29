@@ -7,6 +7,9 @@ export const fr = {
     title: "CyberSentinelPro | Audit Loi 25 et sécurité de l'IA, Laval",
     description:
       "Conformité Loi 25 et sécurité de l'IA\u00a0: audit hybride à prix fixe avec tests adverses de vos systèmes d'IA, pour les entreprises québécoises de 25 à 250 employés.",
+    labTitle: "Laboratoire de workflows IA et d'agents | CyberSentinelPro",
+    labDescription:
+      "Nous concevons, construisons et mettons à l'épreuve des workflows IA et des agents des entreprises québécoises\u00a0: un processus à la fois, sur vos outils, avec des garde-fous et des preuves.",
     privacyTitle: "Politique de confidentialité | CyberSentinelPro",
     privacyDescription:
       "Quels renseignements personnels CyberSentinelPro recueille, pourquoi, où ils sont hébergés et comment exercer vos droits.",
@@ -17,6 +20,7 @@ export const fr = {
       sandbox: "Bac à sable",
       diagnostic: "Diagnostic Loi 25",
       partners: "Partenaires",
+      lab: "Laboratoire",
     },
     cta: "Score de risque gratuit",
     telemetry: "SYS.STATUS // LAW25.READY // LAVAL.QC",
@@ -422,6 +426,162 @@ export const fr = {
     address: "Laval (Québec), Canada",
     consentSettings: "Paramètres des témoins",
     rights: "© 2026 CyberSentinelPro",
+  },
+  lab: {
+    name: "Laboratoire de workflows IA et d'agents",
+    eyebrow: "Laboratoire // Workflows IA et systèmes agentiques",
+    title: "Un processus à la fois. Sans perdre le contrôle.",
+    intro:
+      "Le laboratoire est l'atelier où nous construisons et mettons à l'épreuve des workflows IA et des agents. Chaque projet commence petit, tourne sur vos outils et se termine par une preuve\u00a0: ça fonctionne, et ça ne fait rien d'imprévu.",
+    primaryCta: "Commencer par le diagnostic gratuit",
+    secondaryCta: "Lire le carnet de laboratoire",
+    pillars: {
+      eyebrow: "01 // Ce que nous construisons",
+      title: "Workflows, agents et preuves",
+      intro:
+        "Un workflow suit des règles. Un agent décide de sa prochaine étape. Nous construisons les deux, avec les garde-fous qui vont avec.",
+      items: [
+        {
+          name: "Workflows IA",
+          body:
+            "Vos tâches répétitives, enchaînées\u00a0: un courriel arrive, un assistant lit et classe, le bon système est mis à jour, la bonne personne est avisée.",
+          listLabel: "Exemples",
+          list: [
+            "Suivi des demandes de clients",
+            "Mise à jour de votre CRM depuis les courriels",
+            "Résumés quotidiens livrés dans votre clavardage d'équipe",
+          ],
+        },
+        {
+          name: "Agents avec garde-fous",
+          body:
+            "Un agent qui lit, propose et agit, mais dont chaque action passe par un contrôleur\u00a0: permissions, limites et journal de tout ce qu'il fait.",
+          listLabel: "Exemples",
+          list: [
+            "Réponse assistée au soutien technique",
+            "Préparation de dossiers et de soumissions",
+            "Recherche dans vos documents internes",
+          ],
+        },
+        {
+          name: "Preuve et conformité",
+          body:
+            "Un système d'IA sans preuve est un risque. Nous testons chaque agent contre les attaques connues et nous documentons ce qu'il peut faire, pour vous et pour votre responsable de la protection des renseignements personnels.",
+          listLabel: "Livrables",
+          list: [
+            "Tests adverses selon le OWASP LLM Top 10",
+            "Journal d'audit lisible par un humain",
+            "Dossier prêt pour votre ÉFVP",
+          ],
+        },
+      ],
+    },
+    process: {
+      eyebrow: "02 // Le déroulement",
+      title: "Comment se déroule un projet",
+      intro:
+        "Quatre étapes. Le prototype et sa mise à l'épreuve s'inscrivent dans le mandat T2 (déploiement sécurisé d'agents IA, 3 à 6 semaines).",
+      steps: [
+        {
+          name: "Cadrer",
+          body: "Un atelier pour choisir un processus\u00a0: ce qui entre, ce qui doit sortir, et ce que «\u00a0terminé\u00a0» veut dire.",
+        },
+        {
+          name: "Prototyper",
+          body: "Un premier workflow ou agent qui tourne sur vos outils, sur des cas réels, avec vos règles.",
+        },
+        {
+          name: "Mettre à l'épreuve",
+          body: "Tests adverses\u00a0: injection de prompts, fuite de données, détournement d'outils. Chaque défaut est corrigé, puis re-testé.",
+        },
+        {
+          name: "Transférer",
+          body: "Documentation et formation, en français ou en anglais, et un journal pour savoir qui a fait quoi, et quand.",
+        },
+      ],
+    },
+    notebook: {
+      eyebrow: "03 // Carnet de laboratoire",
+      title: "Ce que nous avons construit, et ce que nous avons appris",
+      intro:
+        "Des systèmes que nous avons bâtis pour nous-mêmes. Les exemples sont réels\u00a0; les données sont les nôtres.",
+      whatLabel: "Ce que ça fait",
+      learnedLabel: "Ce que nous en avons appris",
+      entries: [
+        {
+          tag: "Workflow",
+          title: "La veille matinale, automatique",
+          what:
+            "Chaque matin, un flux de travail lit les sources de nouvelles, un assistant IA résume l'essentiel et le résultat arrive dans Telegram.",
+          learned:
+            "Sans consignes précises, l'assistant garde les publicités et répète les nouvelles déjà couvertes. La qualité vient des règles, pas du modèle.",
+        },
+        {
+          tag: "Agent et sécurité",
+          title: "Un agent de test sous contrôle",
+          what:
+            "Un agent IA teste une application cible dans un bac à sable isolé. Chacune de ses actions passe par un contrôleur qui l'autorise ou la refuse.",
+          learned:
+            "Le modèle propose, le contrôleur dispose. La sécurité ne dépend jamais de la bonne volonté du modèle.",
+        },
+        {
+          tag: "Workflow",
+          title: "Publier une vidéo sans rien oublier",
+          what:
+            "À partir des sous-titres d'une vidéo, un assistant rédige le titre, la description et les chapitres horodatés, publie, puis vérifie que la vidéo est visible sans être connecté.",
+          learned:
+            "La technique s'automatise bien. Le texte, lui, reste approuvé par une personne avant d'être public.",
+        },
+      ],
+    },
+    audience: {
+      eyebrow: "04 // Pour qui",
+      title: "Pour les entreprises qui font encore à la main",
+      who: "Vous perdez des heures chaque semaine à des tâches répétitives. Vous voulez employer l'IA, mais pas au prix de vos renseignements personnels. Vous préférez un premier résultat concret à une grande théorie.",
+      notTitle: "Ce que le laboratoire n'est pas",
+      not: [
+        "Un service d'infogérance ou un centre d'assistance",
+        "Un avis juridique sur la Loi 25",
+        "Un projet sans fin\u00a0: chaque étape a un livrable et une date",
+      ],
+    },
+    faq: {
+      eyebrow: "05 // Questions",
+      title: "Questions fréquentes",
+      items: [
+        {
+          question: "Où vont nos données\u00a0?",
+          answer:
+            "Cela se décide au cadrage, processus par processus. Un modèle installé chez vous ou hébergé au Canada est possible quand la tâche le permet\u00a0; sinon, chaque fournisseur concerné est listé et évalué avant le début du projet.",
+        },
+        {
+          question: "Un agent peut-il faire des bêtises\u00a0?",
+          answer:
+            "Oui, sans garde-fous. Un document piégé peut lui faire appeler un outil ou révéler des données. C'est pourquoi chaque action passe par un contrôleur et laisse une trace\u00a0: le bac à sable de la page d'accueil montre le mécanisme.",
+        },
+        {
+          question: "Combien de temps faut-il\u00a0?",
+          answer:
+            "Un atelier de cadrage, puis le prototype et sa mise à l'épreuve s'inscrivent dans le mandat T2, de 3 à 6 semaines. Vous savez toujours ce qui est livré, et quand.",
+        },
+        {
+          question: "Devons-nous tout automatiser\u00a0?",
+          answer:
+            "Non. Un processus bien choisi rapporte plus que dix automatisations à moitié terminées. Nous commençons par celui qui vous coûte le plus de temps.",
+        },
+        {
+          question: "Est-ce un avis juridique\u00a0?",
+          answer:
+            "Non. CyberSentinelPro fournit des services d'ingénierie en cybersécurité et en conformité opérationnelle, et non des avis juridiques.",
+        },
+      ],
+    },
+    closing: {
+      title: "Par où commencer\u00a0?",
+      body: "Le diagnostic gratuit prend deux minutes et indique votre point de départ. Nous en discutons ensuite, sans jargon.",
+      primaryCta: "Obtenir mon score de risque",
+      secondaryCta: "Voir un garde-fou en action",
+    },
   },
   privacy: {
     title: "Politique de confidentialité",
