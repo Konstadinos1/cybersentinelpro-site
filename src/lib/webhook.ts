@@ -33,6 +33,7 @@ export function buildLeadWebhookPayload(lead: LeadRecord) {
       recommended_tier: lead.recommended_tier,
     },
     partner: lead.source === "partner" ? { partner_type: lead.partner_type, message: lead.message } : null,
+    lab: lead.source === "lab" ? { process: lead.message } : null,
     consent: { contact: lead.consent_contact, marketing: lead.consent_marketing, at: lead.consent_at },
     utm: lead.utm,
   };

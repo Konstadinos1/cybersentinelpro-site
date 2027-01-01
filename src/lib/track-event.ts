@@ -5,10 +5,10 @@ import { siteConfig } from "./site-config";
  * Props never carry personal information: only enums, counts and scores.
  */
 export type TrackedEvent =
-  | { name: "cta_click"; props: { target: "diagnostic" | "sandbox" | "partners" | "book" } }
+  | { name: "cta_click"; props: { target: "diagnostic" | "sandbox" | "partners" | "book" | "lab" } }
   | { name: "calculator_step"; props: { step: number } }
   | { name: "calculator_complete"; props: { score: number; exposure_tier: string } }
-  | { name: "lead_submit"; props: { source: "calculator" | "partner"; status: number } }
+  | { name: "lead_submit"; props: { source: "calculator" | "partner" | "lab"; status: number } }
   | { name: "sandbox_run"; props: { preset: string } }
   | { name: "locale_switch"; props: { to: "fr" | "en" } }
   | { name: "audio_toggle"; props: { on: boolean } };

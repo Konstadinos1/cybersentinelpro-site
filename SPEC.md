@@ -28,9 +28,10 @@ app/
   [locale]/layout.tsx            sets <html lang>, header, footer, consent banner, JSON-LD
   [locale]/page.tsx              home: hero, calculator, sandbox, offers, moat, partners
   [locale]/privacy/page.tsx      served as /en/privacy and /fr/confidentialite (rewrite)
+  [locale]/lab/page.tsx          served as /en/lab and /fr/laboratoire (rewrite)
   api/leads/route.ts             POST only, Zod, Supabase insert, webhook dispatch
   sitemap.ts  robots.ts  not-found.tsx
-middleware.ts                    / -> /fr or /en from Accept-Language + cookie; /fr/confidentialite rewrite
+middleware.ts                    / -> /fr or /en from Accept-Language + cookie; /fr/confidentialite and /fr/laboratoire rewrites
 src/
   i18n/{config.ts, dictionaries/fr.ts, dictionaries/en.ts, get-dictionary.ts}
   components/hud/                Header, LocaleSwitch, AudioToggle, CipherText, TrustBar, Footer
@@ -49,7 +50,7 @@ qa-screenshots/                  output, git-ignored except README
 
 - Locales `fr` (default) and `en`. Dictionaries are typed TS objects; `en.ts` must satisfy `typeof fr` so a missing key fails `tsc`.
 - `/` redirects (307) by cookie `csp_locale`, then `Accept-Language`, then `fr`.
-- Localised slugs: `/fr/confidentialite` and `/en/privacy`. Section anchors are the same in both languages (`#diagnostic`, `#sandbox`, `#solutions`, `#partners`).
+- Localised slugs: `/fr/confidentialite` and `/en/privacy`; `/fr/laboratoire` and `/en/lab`. Section anchors are the same in both languages (`#diagnostic`, `#sandbox`, `#solutions`, `#partners`).
 - The `FR | EN` switch maps the current path to its twin (privacy slug included), keeps the hash, sets the cookie, and swaps without a full reload.
 - Each page emits `hreflang` alternates (`fr-CA`, `en-CA`, `x-default` -> `/fr`).
 - French copy is written as Quebec business French, not translated afterwards (courriel, témoin, rendez-vous, ÉFVP). Bill 96: French is never less prominent than English.
@@ -125,7 +126,7 @@ The server recomputes the score; a client-sent score is ignored.
 create table public.leads (
   id               uuid primary key default gen_random_uuid(),
   created_at       timestamptz not null default now(),
-  source           text not null check (source in ('calculator','partner')),
+  source           text not null check (source in ('calculator','partner','lab')),   -- 'lab': 002_lab_source.sql
   locale           text not null check (locale in ('fr','en')),
   full_name        text not null check (char_length(full_name) between 2 and 120),
   work_email       text not null check (char_length(work_email) <= 254),
@@ -150,11 +151,12 @@ create index leads_created_at_idx on public.leads (created_at desc);
 ```
 
 Inserts use the service-role key on the server only. No IP address is stored. Retention: delete after 24 months (documented on the privacy page; enforcement job is out of scope for v1).
+A lab proposal (`source: 'lab'`) keeps its process description in `message`; apply `supabase/migrations/002_lab_source.sql` before deploying the lab form, or every lab insert fails the check constraint.
 
 ## 10. `/api/leads` contract
 
 - `POST` JSON, max 8 KB, `Content-Type: application/json`. Zod schema `.strict()` (unknown fields -> 400). Honeypot field `website` must be empty.
-- Discriminated union on `source`. `consent_contact` must be `true`.
+- Discriminated union on `source`. `consent_contact` must be `true`. A `lab` lead requires `message` (20 to 2000 characters): the process to automate.
 - Responses: `201 {ok:true, id, score?, exposure_tier?, recommended_tier?}`, `400 {ok:false, error:'validation', issues}`, `413`, `415`, `429` (in-memory limiter, 5/min/IP, best effort on serverless), `500 {ok:false, error:'storage'}`.
 - Without `SUPABASE_URL` the route runs in **mock mode**: validates, returns 201 with `mock:true`, logs nothing personal. This is what E2E uses.
 
@@ -170,7 +172,7 @@ Body:
   "contact": { "full_name": "", "work_email": "", "company": "" },
   "qualification": { "headcount_band": "", "vertical": "", "ai_stack": [], "controls": {},
                      "score": 0, "exposure_tier": "", "recommended_tier": "" },
-  "partner": null, "consent": { "contact": true, "marketing": false, "at": "ISO-8601" }, "utm": {} }
+  "partner": null, "lab": null, "consent": { "contact": true, "marketing": false, "at": "ISO-8601" }, "utm": {} }
 ```
 Receivers reject timestamps older than 5 minutes. Resend is a stub (`lib/email.ts`) that no-ops unless `RESEND_API_KEY` is set.
 
@@ -183,7 +185,7 @@ Receivers reject timestamps older than 5 minutes. Resend is a stub (`lib/email.t
 
 ## 13. SEO
 
-`metadata` per locale, `sitemap.ts` (4 URLs + alternates), `robots.ts`, JSON-LD `ProfessionalService` (name, url, areaServed Laval / Greater Montreal, address locality Laval QC, `knowsLanguage` fr/en, `makesOffer` for the 3 tiers in CAD). No credential fields.
+`metadata` per locale, `sitemap.ts` (6 URLs + alternates: home, lab and privacy in FR and EN), `robots.ts`, JSON-LD `ProfessionalService` (name, url, areaServed Laval / Greater Montreal, address locality Laval QC, `knowsLanguage` fr/en, `makesOffer` for the 3 tiers in CAD). No credential fields.
 
 ## 14. Environment variables (`.env.example`)
 

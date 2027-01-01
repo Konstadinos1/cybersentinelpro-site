@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { PRIVACY_PATHS } from "../src/i18n/config";
+import { LAB_PATHS, PRIVACY_PATHS } from "../src/i18n/config";
 import { E2E_ANSWERS, E2E_EXPECTED_SCORE } from "../src/lib/test-fixtures";
 import { PRESET_IDS, ROUTINE_PRESET_ID } from "../src/components/sections/Sandbox/presets";
 import { MAX_REQUESTS_PER_WINDOW } from "../src/lib/rate-limit";
@@ -206,6 +206,50 @@ for (const locale of LOCALES) {
     });
   });
 }
+
+test("lab page: canonical slugs, language switch and header link", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "one run is enough");
+  const errors = watchErrors(page);
+  for (const locale of LOCALES) {
+    const response = await page.goto(LAB_PATHS[locale]);
+    expect(response?.status()).toBe(200);
+    await expect(page).toHaveURL(new RegExp(`${LAB_PATHS[locale]}$`));
+    await expect(page.locator("h1")).toHaveText(DICTS[locale].lab.title);
+    await expect(page.locator("header nav").first().locator("a").last()).toHaveText(DICTS[locale].hud.nav.lab);
+    await dismissConsent(page, locale);
+    await page.screenshot({ path: shotPath(info, locale, "lab"), fullPage: true });
+  }
+  expect(errors).toEqual([]);
+  // The route folder under the French prefix redirects to the French slug.
+  const response = await page.goto("/fr/lab");
+  expect(response?.request().redirectedFrom()).toBeTruthy();
+  await expect(page).toHaveURL(new RegExp(`${LAB_PATHS.fr}$`));
+  // FR | EN maps the French slug to its English twin, and back.
+  await page.locator("[data-locale-switch='en']").click();
+  await expect(page).toHaveURL(new RegExp(`${LAB_PATHS.en}$`));
+  await page.locator("[data-locale-switch='fr']").click();
+  await expect(page).toHaveURL(new RegExp(`${LAB_PATHS.fr}$`));
+});
+
+test("lab form: a too-short description is refused, a full proposal is accepted", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "one run is enough");
+  await isolateRateLimit(page);
+  await page.goto(LAB_PATHS.fr);
+  await dismissConsent(page, "fr");
+  const form = page.locator("[data-lab-form]");
+  await form.locator('input[name="full_name"]').fill("Marie Tremblay");
+  await form.locator('input[name="work_email"]').fill("marie@groupe-exemple.ca");
+  await form.locator('input[name="company"]').fill("Groupe Exemple");
+  await form.locator('input[name="consent_contact"]').check();
+  await form.locator('textarea[name="message"]').fill("Trop court");
+  await form.locator('button[type="submit"]').click();
+  await expect(form.locator('[data-field-error="message"]')).toHaveText(DICTS.fr.lab.form.errorTooShort);
+  await page.locator("#propose").screenshot({ path: shotPath(info, "fr", "lab-form-errors") });
+  await form.locator('textarea[name="message"]').fill("On recopie à la main les commandes reçues par courriel, puis on envoie un accusé-réception.");
+  await form.locator('button[type="submit"]').click();
+  await expect(page.locator("[data-lab-success]")).toBeVisible();
+  await page.locator("#propose").screenshot({ path: shotPath(info, "fr", "lab-form-success") });
+});
 
 test("mobile menu opens and closes", async ({ page }, info) => {
   test.skip(info.project.name !== "mobile", "mobile only");

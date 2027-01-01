@@ -20,6 +20,7 @@ All prices live in `src/i18n/dictionaries/{fr,en}.ts` (`offers.tiers`) and `src/
 | Offers | T1 audit, T2 deployment, T3 retainer, with the camera scrubbing 3 monoliths |
 | Comparison | Category comparison, no competitor named |
 | Partners | 4 partner types and a slide-over form |
+| Lab page | `/fr/laboratoire` and `/en/lab`: the AI workflows and agents lab (offer, process, notebook, FAQ, "propose a process" form) |
 
 ## Run it (WSL2 / Ubuntu)
 
@@ -49,6 +50,7 @@ Supabase with the service-role key, then calls the CRM webhook after the respons
 
 1. Create a Supabase project in **ca-central-1 (Canada)** — the privacy page says so.
 2. Run `supabase/migrations/001_leads.sql`. RLS is on with no policies: only the server key can write.
+   Run `002_lab_source.sql` too before the lab form goes live: it adds the `lab` lead source.
 3. Set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `CRM_WEBHOOK_URL`, `CRM_WEBHOOK_SECRET` in Vercel.
 
 Webhook receivers must verify `X-CSP-Signature: sha256=HMAC(secret, X-CSP-Timestamp + "." + rawBody)`

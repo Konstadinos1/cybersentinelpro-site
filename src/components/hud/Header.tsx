@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import type { Locale } from "@/i18n/config";
+import { LAB_PATHS } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/fr";
 import { trackEvent } from "@/lib/track-event";
 import { AudioToggle } from "./AudioToggle";
@@ -10,6 +11,12 @@ import { CipherText } from "./CipherText";
 import { LocaleSwitch } from "./LocaleSwitch";
 
 const NAV_ANCHORS = ["solutions", "sandbox", "diagnostic", "partners"] as const;
+
+/** Anchor links to the home sections, then the lab, the one page link in the header. */
+function navLinks(locale: Locale, copy: Dictionary["hud"]) {
+  const anchors = NAV_ANCHORS.map((anchor) => ({ key: anchor, href: `/${locale}#${anchor}`, label: copy.nav[anchor] }));
+  return [...anchors, { key: "lab", href: LAB_PATHS[locale], label: copy.nav.lab }];
+}
 
 function Wordmark({ locale, label }: { locale: Locale; label: string }) {
   return (
@@ -51,11 +58,7 @@ export function Header({ locale, copy }: { locale: Locale; copy: Dictionary["hud
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const links = NAV_ANCHORS.map((anchor) => ({
-    anchor,
-    href: `/${locale}#${anchor}`,
-    label: copy.nav[anchor],
-  }));
+  const links = navLinks(locale, copy);
   const cta = (
     <a
       href={`/${locale}#diagnostic`}
@@ -83,7 +86,7 @@ export function Header({ locale, copy }: { locale: Locale; copy: Dictionary["hud
           className="hidden flex-1 justify-center gap-6 text-sm text-mist lg:flex"
         >
           {links.map((link) => (
-            <a key={link.anchor} href={link.href} className="hover:text-frost">
+            <a key={link.key} href={link.href} className="hover:text-frost">
               {link.label}
             </a>
           ))}
@@ -116,7 +119,7 @@ export function Header({ locale, copy }: { locale: Locale; copy: Dictionary["hud
         <nav aria-label="Navigation" className="flex flex-col py-2">
           {links.map((link) => (
             <a
-              key={link.anchor}
+              key={link.key}
               href={link.href}
               className="py-3 text-base"
               onClick={() => setMenuOpen(false)}
