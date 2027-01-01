@@ -126,7 +126,7 @@ The server recomputes the score; a client-sent score is ignored.
 create table public.leads (
   id               uuid primary key default gen_random_uuid(),
   created_at       timestamptz not null default now(),
-  source           text not null check (source in ('calculator','partner')),
+  source           text not null check (source in ('calculator','partner','lab')),   -- 'lab': 002_lab_source.sql
   locale           text not null check (locale in ('fr','en')),
   full_name        text not null check (char_length(full_name) between 2 and 120),
   work_email       text not null check (char_length(work_email) <= 254),
@@ -151,11 +151,12 @@ create index leads_created_at_idx on public.leads (created_at desc);
 ```
 
 Inserts use the service-role key on the server only. No IP address is stored. Retention: delete after 24 months (documented on the privacy page; enforcement job is out of scope for v1).
+A lab proposal (`source: 'lab'`) keeps its process description in `message`; apply `supabase/migrations/002_lab_source.sql` before deploying the lab form, or every lab insert fails the check constraint.
 
 ## 10. `/api/leads` contract
 
 - `POST` JSON, max 8 KB, `Content-Type: application/json`. Zod schema `.strict()` (unknown fields -> 400). Honeypot field `website` must be empty.
-- Discriminated union on `source`. `consent_contact` must be `true`.
+- Discriminated union on `source`. `consent_contact` must be `true`. A `lab` lead requires `message` (20 to 2000 characters): the process to automate.
 - Responses: `201 {ok:true, id, score?, exposure_tier?, recommended_tier?}`, `400 {ok:false, error:'validation', issues}`, `413`, `415`, `429` (in-memory limiter, 5/min/IP, best effort on serverless), `500 {ok:false, error:'storage'}`.
 - Without `SUPABASE_URL` the route runs in **mock mode**: validates, returns 201 with `mock:true`, logs nothing personal. This is what E2E uses.
 
@@ -171,7 +172,7 @@ Body:
   "contact": { "full_name": "", "work_email": "", "company": "" },
   "qualification": { "headcount_band": "", "vertical": "", "ai_stack": [], "controls": {},
                      "score": 0, "exposure_tier": "", "recommended_tier": "" },
-  "partner": null, "consent": { "contact": true, "marketing": false, "at": "ISO-8601" }, "utm": {} }
+  "partner": null, "lab": null, "consent": { "contact": true, "marketing": false, "at": "ISO-8601" }, "utm": {} }
 ```
 Receivers reject timestamps older than 5 minutes. Resend is a stub (`lib/email.ts`) that no-ops unless `RESEND_API_KEY` is set.
 

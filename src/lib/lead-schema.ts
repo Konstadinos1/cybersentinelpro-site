@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { LAB_MESSAGE_MIN, MESSAGE_MAX } from "./lead-limits";
 import { PARTNER_TYPES } from "./partner-types";
 import { AI_STACK_ITEMS, HEADCOUNT_BANDS, VERTICALS } from "./scoring";
 
@@ -12,7 +13,6 @@ const NAME_MIN = 2;
 const NAME_MAX = 120;
 const COMPANY_MAX = 160;
 const EMAIL_MAX = 254;
-const MESSAGE_MAX = 2000;
 const UTM_VALUE_MAX = 200;
 
 const utmValue = z.string().trim().max(UTM_VALUE_MAX).optional();
@@ -65,11 +65,19 @@ export const partnerLeadSchema = z.strictObject({
   message: z.string().trim().max(MESSAGE_MAX).optional(),
 });
 
-export const leadSchema = z.discriminatedUnion("source", [calculatorLeadSchema, partnerLeadSchema]);
+/** A process proposed to the lab: the description is required and stored in `message`. */
+export const labLeadSchema = z.strictObject({
+  source: z.literal("lab"),
+  ...contactFields,
+  message: z.string().trim().min(LAB_MESSAGE_MIN).max(MESSAGE_MAX),
+});
+
+export const leadSchema = z.discriminatedUnion("source", [calculatorLeadSchema, partnerLeadSchema, labLeadSchema]);
 
 export type LeadInput = z.infer<typeof leadSchema>;
 export type CalculatorLeadInput = z.infer<typeof calculatorLeadSchema>;
 export type PartnerLeadInput = z.infer<typeof partnerLeadSchema>;
+export type LabLeadInput = z.infer<typeof labLeadSchema>;
 
 /** Field names the forms can attach an inline error to. */
 export type LeadFieldName = "full_name" | "work_email" | "company" | "consent_contact" | "partner_type" | "message";

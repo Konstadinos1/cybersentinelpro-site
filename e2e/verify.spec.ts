@@ -231,6 +231,26 @@ test("lab page: canonical slugs, language switch and header link", async ({ page
   await expect(page).toHaveURL(new RegExp(`${LAB_PATHS.fr}$`));
 });
 
+test("lab form: a too-short description is refused, a full proposal is accepted", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "one run is enough");
+  await isolateRateLimit(page);
+  await page.goto(LAB_PATHS.fr);
+  await dismissConsent(page, "fr");
+  const form = page.locator("[data-lab-form]");
+  await form.locator('input[name="full_name"]').fill("Marie Tremblay");
+  await form.locator('input[name="work_email"]').fill("marie@groupe-exemple.ca");
+  await form.locator('input[name="company"]').fill("Groupe Exemple");
+  await form.locator('input[name="consent_contact"]').check();
+  await form.locator('textarea[name="message"]').fill("Trop court");
+  await form.locator('button[type="submit"]').click();
+  await expect(form.locator('[data-field-error="message"]')).toHaveText(DICTS.fr.lab.form.errorTooShort);
+  await page.locator("#propose").screenshot({ path: shotPath(info, "fr", "lab-form-errors") });
+  await form.locator('textarea[name="message"]').fill("On recopie à la main les commandes reçues par courriel, puis on envoie un accusé-réception.");
+  await form.locator('button[type="submit"]').click();
+  await expect(page.locator("[data-lab-success]")).toBeVisible();
+  await page.locator("#propose").screenshot({ path: shotPath(info, "fr", "lab-form-success") });
+});
+
 test("mobile menu opens and closes", async ({ page }, info) => {
   test.skip(info.project.name !== "mobile", "mobile only");
   await page.goto("/fr");

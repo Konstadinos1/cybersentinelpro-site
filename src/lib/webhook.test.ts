@@ -22,7 +22,16 @@ describe("signWebhookBody", () => {
 describe("buildLeadWebhookPayload", () => {
   it("follows the SPEC §11 envelope", () => {
     const payload = buildLeadWebhookPayload(lead);
-    expect(payload).toMatchObject({ event: "lead.created", version: 1, source: "calculator", partner: null, qualification: { score: 22, exposure_tier: "critical" } });
+    expect(payload).toMatchObject({ event: "lead.created", version: 1, source: "calculator", partner: null, lab: null, qualification: { score: 22, exposure_tier: "critical" } });
+  });
+
+  it("carries a lab proposal's process description", () => {
+    const process = "On recopie à la main les commandes reçues par courriel.";
+    const labLead = buildLeadRecord(
+      leadSchema.parse({ source: "lab", locale: "fr", full_name: "Marie Tremblay", work_email: "marie@groupe-exemple.ca", company: "Groupe Exemple inc.", consent_contact: true, message: process }),
+      { id: "22222222-2222-4222-8222-222222222222", now: new Date("2026-11-22T12:00:00Z") },
+    ).record;
+    expect(buildLeadWebhookPayload(labLead)).toMatchObject({ source: "lab", partner: null, lab: { process } });
   });
 });
 

@@ -433,7 +433,7 @@ export const fr = {
     title: "Un processus à la fois. Sans perdre le contrôle.",
     intro:
       "Le laboratoire est l'atelier où nous construisons et mettons à l'épreuve des workflows IA et des agents. Chaque projet commence petit, tourne sur vos outils et se termine par une preuve\u00a0: ça fonctionne, et ça ne fait rien d'imprévu.",
-    primaryCta: "Commencer par le diagnostic gratuit",
+    primaryCta: "Proposer un processus",
     secondaryCta: "Lire le carnet de laboratoire",
     pillars: {
       eyebrow: "01 // Ce que nous construisons",
@@ -576,11 +576,24 @@ export const fr = {
         },
       ],
     },
-    closing: {
-      title: "Par où commencer\u00a0?",
-      body: "Le diagnostic gratuit prend deux minutes et indique votre point de départ. Nous en discutons ensuite, sans jargon.",
-      primaryCta: "Obtenir mon score de risque",
-      secondaryCta: "Voir un garde-fou en action",
+    form: {
+      eyebrow: "06 // Proposez un processus",
+      title: "Quel processus voulez-vous automatiser\u00a0?",
+      intro:
+        "Décrivez une tâche répétitive en quelques phrases. Nous vous répondons par courriel pour convenir d'un atelier de cadrage.",
+      processLabel: "Le processus",
+      processPlaceholder:
+        "Exemple\u00a0: chaque semaine, quelqu'un recopie à la main les commandes reçues par courriel dans notre système, puis envoie un accusé-réception.",
+      processHint: "Dites ce qui entre, ce qui doit sortir et les outils utilisés. Quelques phrases suffisent.",
+      errorTooShort: "Décrivez le processus en quelques phrases (au moins 20 caractères).",
+      submit: "Envoyer ma proposition",
+      submitting: "Envoi…",
+      successTitle: "Demande reçue",
+      successBody: "Merci. Nous vous écrivons dans un jour ouvrable pour convenir de l'atelier de cadrage.",
+      asideTitle: "Vous préférez commencer autrement\u00a0?",
+      diagnosticBody: "Deux minutes pour obtenir votre score de risque Loi 25 et IA.",
+      diagnosticCta: "Faire le diagnostic gratuit",
+      sandboxCta: "Voir un garde-fou en action",
     },
   },
   privacy: {
@@ -596,13 +609,14 @@ export const fr = {
         body: [
           "Diagnostic\u00a0: votre nom, votre courriel professionnel, votre entreprise, vos réponses (taille, secteur, outils d'IA, mesures en place) et le score qui en découle.",
           "Programme partenaires\u00a0: votre nom, votre courriel, votre entreprise, le type de partenaire et votre message.",
+          "Laboratoire\u00a0: votre nom, votre courriel professionnel, votre entreprise et la description du processus que vous voulez automatiser.",
           "Nous ne conservons pas votre adresse IP.",
         ],
       },
       {
         heading: "Pourquoi",
         body: [
-          "Vous transmettre votre résultat, en discuter avec vous et, si vous l'acceptez séparément, vous envoyer l'infolettre mensuelle.",
+          "Vous transmettre votre résultat, répondre à votre demande (diagnostic, partenariat ou laboratoire), en discuter avec vous et, si vous l'acceptez séparément, vous envoyer l'infolettre mensuelle.",
           "Mesurer l'audience du site, seulement si vous acceptez les témoins de mesure.",
         ],
       },

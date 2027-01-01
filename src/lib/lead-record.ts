@@ -5,7 +5,7 @@ import { assessReadiness, type ExposureTier, type OfferTier, type ReadinessAsses
 export interface LeadRecord {
   id: string;
   created_at: string;
-  source: "calculator" | "partner";
+  source: "calculator" | "partner" | "lab";
   locale: "fr" | "en";
   full_name: string;
   work_email: string;
@@ -52,7 +52,8 @@ export function buildLeadRecord(
     exposure_tier: assessment?.exposure_tier ?? null,
     recommended_tier: assessment?.recommended_tier ?? null,
     partner_type: input.source === "partner" ? input.partner_type : null,
-    message: input.source === "partner" ? (input.message ?? null) : null,
+    // Partner messages are optional; a lab proposal's process description is not. Both live in `message`.
+    message: input.source === "calculator" ? null : (input.message ?? null),
     consent_contact: input.consent_contact,
     consent_marketing: input.consent_marketing,
     consent_at: timestamp,

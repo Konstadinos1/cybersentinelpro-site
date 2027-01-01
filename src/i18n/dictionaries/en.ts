@@ -419,7 +419,7 @@ export const en: Dictionary = {
     title: "One process at a time. Without losing control.",
     intro:
       "The lab is where we build and put AI workflows and agents to the test. Every project starts small, runs on your tools and ends with evidence: it works, and it does nothing unexpected.",
-    primaryCta: "Start with the free diagnostic",
+    primaryCta: "Propose a process",
     secondaryCta: "Read the lab notebook",
     pillars: {
       eyebrow: "01 // What we build",
@@ -561,11 +561,23 @@ export const en: Dictionary = {
         },
       ],
     },
-    closing: {
-      title: "Where to start?",
-      body: "The free diagnostic takes two minutes and shows your starting point. We then talk it through, without the jargon.",
-      primaryCta: "Get my risk score",
-      secondaryCta: "See a guardrail in action",
+    form: {
+      eyebrow: "06 // Propose a process",
+      title: "Which process do you want to automate?",
+      intro: "Describe a repetitive task in a few sentences. We reply by email to set up a framing workshop.",
+      processLabel: "The process",
+      processPlaceholder:
+        "Example: every week someone hand-copies the orders received by email into our management system, then sends an acknowledgement.",
+      processHint: "Say what goes in, what must come out and the tools involved. A few sentences are enough.",
+      errorTooShort: "Describe the process in a few sentences (at least 20 characters).",
+      submit: "Send my proposal",
+      submitting: "Sending…",
+      successTitle: "Request received",
+      successBody: "Thank you. We will email you within one business day to set up the framing workshop.",
+      asideTitle: "Would you rather start another way?",
+      diagnosticBody: "Two minutes to get your Law 25 and AI risk score.",
+      diagnosticCta: "Take the free diagnostic",
+      sandboxCta: "See a guardrail in action",
     },
   },
   privacy: {
@@ -582,13 +594,14 @@ export const en: Dictionary = {
         body: [
           "Diagnostic: your name, work email, company, your answers (size, sector, AI tools, controls in place) and the resulting score.",
           "Partner program: your name, email, company, partner type and message.",
+          "Lab: your name, work email, company and the description of the process you want to automate.",
           "We do not store your IP address.",
         ],
       },
       {
         heading: "Why",
         body: [
-          "To send you your result, discuss it with you and, if you agree separately, send you the monthly newsletter.",
+          "To send you your result, answer your request (diagnostic, partnership or lab), discuss it with you and, if you agree separately, send you the monthly newsletter.",
           "To measure site audience, only if you accept measurement cookies.",
         ],
       },
